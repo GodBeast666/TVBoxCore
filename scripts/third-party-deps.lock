@@ -1,0 +1,7 @@
+# Pinned build-time dependencies for TVBOX_HTTP_BACKEND=curl.
+# Mirrors the SHA256 constants in scripts/fetch_http_backend_deps.py; keep both in sync.
+# Verify with: python scripts/fetch_http_backend_deps.py --verify
+SHA256=809C73022DFBDA5DC7C6C6908CB838D59CBBACE61C02F4E6B5CBF0B3C456CA03  FILE=openssl-3.5.10.tar.gz  URL=https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+SHA256=E3DE77CFA6367083C776A26647FC9F633B538C06C3BAA73D931A252AC8F72B49  FILE=curl-8.23.0.tar.gz  URL=https://curl.se/download/curl-8.23.0.tar.gz
+SHA256=692646105B0F5E058198A852DC52A48F1CEBCAF676D63BBDEAE12F4EAEE9BF5C  FILE=strawberry-perl-5.32.1.1-64bit-portable.zip  URL=https://strawberryperl.com/download/5.32.1.1/strawberry-perl-5.32.1.1-64bit-portable.zip
+SHA256=E356A5219F234DA64B8589947E3A6F1ED9FC0906358C8D354D804BF3C0FF2F12  SIZE=189475  FILE=cacert.pem  URL=https://curl.se/ca/cacert.pem https://raw.githubusercontent.com/curl/curl/master/scripts/cacert.pem  CERTS=113  NOTE=build-time data file linked into TVBoxCore.dll

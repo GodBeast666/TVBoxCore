@@ -1,0 +1,58 @@
+name: Build Windows x64
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check source checkout
+        shell: pwsh
+        run: |
+          $required = @(
+            'src/interpreter/CMakeLists.txt', 'src/runtime/CMakeLists.txt',
+            'src/spider/CMakeLists.txt', 'src/python/CMakeLists.txt',
+            'src/json/CMakeLists.txt', 'src/utils/CMakeLists.txt',
+            'src/platform/CMakeLists.txt', 'src/http/http_request.cpp',
+            'src/http/http_response.cpp'
+          )
+          $missing = @($required | Where-Object { -not (Test-Path -LiteralPath $_ -PathType Leaf) })
+          if ($missing.Count) {
+            throw "Missing required source files: $($missing -join ', ')"
+          }
+
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DTVBOX_HTTP_BACKEND=winhttp
+
+      - name: Build
+        run: cmake --build build --config Release --target TVBoxCore --parallel
+
+      - name: Stage and verify SDK files
+        shell: pwsh
+        run: |
+          cmake --install build --config Release --prefix staging
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($file in 'bin/TVBoxCore.dll', 'lib/TVBoxCore.lib', 'include/tvbox_core.h') {
+            if (-not (Test-Path -LiteralPath "staging/$file" -PathType Leaf)) {
+              throw "Missing expected build output: $file"
+            }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TVBoxCore-windows-x64
+          path: staging/
+          if-no-files-found: error

@@ -1,0 +1,4 @@
+# Optional QR login dependency; Apache-2.0.
+playwright==1.62.0
+# Local device authorization QR rendering; BSD-3-Clause.
+qrcode[pil]==8.2

@@ -1,0 +1,39 @@
+# CMake and build outputs
+build/
+build-*/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+Makefile
+
+# Native build artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.exe
+*.pdb
+*.ilk
+
+# IDE and local tooling
+.vs/
+.vscode/
+.idea/
+
+# Logs and local files
+*.log
+analyzer-runtime/
+source-analyzer-cache/
+source-analyzer-cloud-cache/
+/source-analyzer-settings.json
+/TVBoxCore-*.zip
+__pycache__/
+*.py[cod]
+*.cookies.dpapi
+*.web-session.dpapi
+*.transfer.dpapi
+quark-transfer.lock
