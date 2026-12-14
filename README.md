@@ -1,6 +1,21 @@
+<div align="center">
+
 # TVBoxCore
 
-TVBoxCore 是面向 Windows x64 宿主的原生媒体源运行库。宿主通过稳定的 C ABI 调用 `TVBoxCore.dll`，加载 TVBox 配置中的 CMS 源或 JAR/DEX Spider，并执行首页、分类、搜索、详情和播放解析。
+### 原生 Windows 媒体源运行库
+
+宿主通过稳定的 C API 调用 DLL，原生执行 CMS 与 JAR/DEX Spider。
+
+[![Build Windows x64](https://github.com/GodBeast666/TVBoxCore/actions/workflows/build-windows.yml/badge.svg)](https://github.com/GodBeast666/TVBoxCore/actions/workflows/build-windows.yml)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)
+![CMake](https://img.shields.io/badge/CMake-3.15%2B-064F8C?logo=cmake&logoColor=white)
+![API](https://img.shields.io/badge/C%20API-v1-6C5CE7)
+![License](https://img.shields.io/badge/license-Apache--2.0-3DA639?logo=apache&logoColor=white)
+
+**🧩 原生 DEX 执行　·　📦 单 DLL 交付　·　🔌 稳定 C API　·　⚡ 体积效率优先**
+
+</div>
 
 项目坚持三个原则：**单 DLL、体积效率优先、核心功能原生实现**。生产路径不启动 JVM/JRE，不依赖分析工具，也不把核心解析逻辑放在工具侧。默认 Windows 构建使用 WinHTTP 和 Windows 系统组件；发布脚本会检查 DLL 导入表。
 
